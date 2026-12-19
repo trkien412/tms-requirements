@@ -3,7 +3,7 @@
 name: Change Request
 about: Đề xuất thay đổi một yêu cầu đã được phê duyệt
 title: '[CR] '
-labels: ['change-request']
+labels: change-request
 assignees: ''
 ---
 
