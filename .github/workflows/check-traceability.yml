@@ -1,0 +1,34 @@
+﻿name: Check Traceability
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: read
+
+jobs:
+  check-gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find orphan UC
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== Kiem tra UC khong lien ket FEAT ==="
+
+          orphans=$(gh issue list \
+            --repo "$GITHUB_REPOSITORY" \
+            --label "use-case" \
+            --state all \
+            --json number,title,body \
+            --jq '.[] | select((.body // "") | test("(?i)(FEAT[- ]?ID|FEAT cha|#[0-9]+)") | not) | "UC #\(.number): \(.title)"')
+
+          if [ -n "$orphans" ]; then
+            echo "$orphans"
+            echo "::error::Phat hien UC chua lien ket FEAT"
+            exit 1
+          else
+            echo "Tat ca UC da co lien ket FEAT."
+          fi
