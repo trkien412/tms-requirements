@@ -1,0 +1,14 @@
+name: Feature Test
+description: Kiem tra mau Issue
+title: "[TEST] "
+labels:
+  - feature
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Mo ta tinh nang
+      description: Nhap mo ta tinh nang
+      placeholder: Mo ta tai day...
+    validations:
+      required: true
