@@ -1,4 +1,3 @@
-
 ---
 name: Change Request
 about: Đề xuất thay đổi một yêu cầu đã được phê duyệt
