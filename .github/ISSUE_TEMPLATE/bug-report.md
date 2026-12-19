@@ -1,4 +1,3 @@
-
 ---
 name: Bug Report
 about: Báo cáo lỗi hoặc hành vi không mong muốn
